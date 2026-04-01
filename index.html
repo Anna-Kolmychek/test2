@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВПР Математика 5 класс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --success: #22c55e;
+            --error: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card);
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .stats {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: 600;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .stat-correct .stat-icon {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .stat-wrong .stat-icon {
+            background: #fee2e2;
+            color: var(--error);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        aside {
+            flex: 0 0 220px;
+        }
+
+        .categories {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .categories h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .category-btn {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .category-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .category-btn.active .category-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .task-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .task-number {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .task-type {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .task-question {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .task-question .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.25rem;
+            font-size: 1.1em;
+        }
+
+        .task-question .fraction .num {
+            border-bottom: 2px solid var(--text);
+            padding: 0 0.25rem 2px;
+        }
+
+        .task-question .fraction .den {
+            padding: 2px 0.25rem 0;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .answer-btn {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .answer-btn.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .answer-btn.correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            animation: pulse 0.3s ease;
+        }
+
+        .answer-btn.wrong {
+            border-color: var(--error);
+            background: #fee2e2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .answer-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .answer-btn.correct .answer-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .answer-btn.wrong .answer-letter {
+            background: var(--error);
+            color: white;
+        }
+
+        .next-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .next-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .score-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            animation: popIn 0.5s ease forwards;
+            z-index: 100;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            70% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            aside {
+                flex: none;
+            }
+            .categories {
+                display: flex;
+                gap: 0.5rem;
+                overflow-x: auto;
+                padding: 0.75rem;
+            }
+            .categories h2 {
+                display: none;
+            }
+            .category-btn {
+                white-space: nowrap;
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">5</div>
+            <h1>ВПР <span>Математика</span></h1>
+        </div>
+        <div class="stats">
+            <div class="stat stat-correct">
+                <div class="stat-icon">✓</div>
+                <span id="correct-count">0</span>
+            </div>
+            <div class="stat stat-wrong">
+                <div class="stat-icon">✗</div>
+                <span id="wrong-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="categories">
+                <h2>Типы заданий</h2>
+                <button class="category-btn active" data-category="arithmetic">
+                    <span class="category-icon">🧮</span>
+                    Арифметика
+                </button>
+                <button class="category-btn" data-category="fractions">
+                    <span class="category-icon">½</span>
+                    Дроби
+                </button>
+                <button class="category-btn" data-category="text">
+                    <span class="category-icon">📝</span>
+                    Текстовые
+                </button>
+                <button class="category-btn" data-category="geometry">
+                    <span class="category-icon">📐</span>
+                    Геометрия
+                </button>
+                <button class="category-btn" data-category="percent">
+                    <span class="category-icon">%</span>
+                    Проценты
+                </button>
+            </div>
+        </aside>
+
+        <main>
+            <div class="task-card" id="task-card">
+                <div class="empty-state">
+                    <div class="icon">📚</div>
+                    <h3>Выберите тип задания</h3>
+                    <p>Слева выберите категорию для начала работы</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const tasks = {
+            arithmetic: [
+                { q: "Вычислите: 345 + 278 = ?", answers: ["623", "613", "633", "723"], correct: 0 },
+                { q: "Вычислите: 1000 − 347 = ?", answers: ["643", "753", "653", "663"], correct: 2 },
+                { q: "Вычислите: 56 × 7 = ?", answers: ["392", "382", "402", "372"], correct: 0 },
+                { q: "Вычислите: 924 ÷ 7 = ?", answers: ["132", "124", "142", "134"], correct: 0 },
+                { q: "Вычислите: 1234 + 5678 = ?", answers: ["6912", "6812", "7012", "6712"], correct: 0 },
+                { q: "Вычислите: 5000 − 1234 = ?", answers: ["3766", "3866", "3666", "3966"], correct: 0 },
+                { q: "Вычислите: 25 × 16 = ?", answers: ["400", "350", "450", "500"], correct: 0 },
+                { q: "Вычислите: 1560 ÷ 12 = ?", answers: ["130", "120", "140", "125"], correct: 0 },
+                { q: "Найдите значение: 45 + 55 − 30 = ?", answers: ["70", "80", "60", "75"], correct: 0 },
+                { q: "Найдите значение: 100 − 25 × 2 = ?", answers: ["50", "75", "25", "100"], correct: 0 },
+            ],
+            fractions: [
+                { q: "Сравните: 3/5 ☐ 4/7", answers: ["<", ">", "="], correct: 0 },
+                { q: "Приведите к знаменателю 12: 3/4 = ?/12", answers: ["9", "8", "10", "6"], correct: 0 },
+                { q: "Сократите дробь 8/12", answers: ["2/3", "4/6", "1/2", "3/4"], correct: 0 },
+                { q: "Сравните: 5/8 ☐ 3/4", answers: ["<", ">", "="], correct: 0 },
+                { q: "Какая дробь больше: 2/3 или 5/9?", answers: ["2/3", "5/9", "равны"], correct: 0 },
+                { q: "Приведите к общему знаменателю 3/5 и 1/3", answers: ["9/15 и 5/15", "6/10 и 3/6", "3/15 и 1/15"], correct: 0 },
+                { q: "Сравните: 7/10 ☐ 4/5", answers: ["<", ">", "="], correct: 0 },
+                { q: "Сократите дробь 15/25", answers: ["3/5", "5/3", "1/3", "3/4"], correct: 0 },
+            ],
+            text: [
+                { q: "Маша купила 3 тетради по 25 рублей и 2 карандаша по 15 рублей. Сколько рублей она потратила?", answers: ["105", "120", "95", "135"], correct: 0 },
+                { q: "Расстояние между городами 360 км. Автобус едет со скоростью 60 км/ч. За сколько часов он доедет?", answers: ["6", "5", "7", "4"], correct: 0 },
+                { q: "На складе было 450 кг яблок. Привезли ещё 3 ящика по 30 кг. Сколько стало?", answers: ["540", "510", "480", "420"], correct: 0 },
+                { q: "Периметр квадрата 28 см. Чему равна сторона?", answers: ["7 см", "14 см", "6 см", "8 см"], correct: 0 },
+                { q: "В классе 24 ученика. 3/4 из них занимаются спортом. Сколько это человек?", answers: ["18", "16", "20", "12"], correct: 0 },
+                { q: "Цена товара 800 руб. Скидка 20%. Сколько нужно заплатить?", answers: ["640", "780", "600", "720"], correct: 0 },
+            ],
+            geometry: [
+                { q: "Найдите периметр прямоугольника со сторонами 5 см и 8 см", answers: ["26 см", "40 см", "13 см", "20 см"], correct: 0 },
+                { q: "Найдите площадь квадрата со стороной 7 см", answers: ["49 см²", "28 см²", "14 см²", "21 см²"], correct: 0 },
+                { q: "Объём куба с ребром 4 см равен?", answers: ["64 см³", "16 см³", "48 см³", "24 см³"], correct: 0 },
+                { q: "Периметр квадрата 36 см. Чему равна сторона?", answers: ["9 см", "8 см", "10 см", "6 см"], correct: 0 },
+                { q: "Площадь прямоугольника 48 см², ширина 6 см. Найдите длину", answers: ["8 см", "7 см", "9 см", "12 см"], correct: 0 },
+                { q: "Сумма длин всех рёбер куба 36 см. Чему равно ребро?", answers: ["3 см", "4 см", "2 см", "6 см"], correct: 0 },
+            ],
+            percent: [
+                { q: "Сколько процентов составляет число 25 от 100?", answers: ["25%", "50%", "20%", "10%"], correct: 0 },
+                { q: "Найдите 10% от числа 350", answers: ["35", "3,5", "3500", "0,35"], correct: 0 },
+                { q: "Сколько процентов составляет 15 от 75?", answers: ["20%", "25%", "15%", "10%"], correct: 0 },
+                { q: "Найдите 50% от 84", answers: ["42", "84", "21", "168"], correct: 0 },
+                { q: "Чему равны 25% от 200?", answers: ["50", "25", "100", "75"], correct: 0 },
+                { q: "Сколько процентов составляет 7 от 28?", answers: ["25%", "20%", "30%", "15%"], correct: 0 },
+                { q: "Найдите 1% от 5000", answers: ["50", "5", "500", "0,5"], correct: 0 },
+                { q: "Чему равны 75% от 80?", answers: ["60", "40", "75", "20"], correct: 0 },
+            ]
+        };
+
+        let currentCategory = null;
+        let currentTask = null;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answered = false;
+
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const taskCard = document.getElementById('task-card');
+        const correctEl = document.getElementById('correct-count');
+        const wrongEl = document.getElementById('wrong-count');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                loadTask();
+            });
+        });
+
+        function loadTask() {
+            const pool = tasks[currentCategory];
+            currentTask = pool[Math.floor(Math.random() * pool.length)];
+            answered = false;
+
+            const letters = ['А', 'Б', 'В', 'Г'];
+            const typeNames = {
+                arithmetic: 'Арифметика',
+                fractions: 'Дроби',
+                text: 'Текстовые задачи',
+                geometry: 'Геометрия',
+                percent: 'Проценты'
+            };
+
+            taskCard.innerHTML = `
+                <div class="task-header">
+                    <span class="task-number">ВПР-5</span>
+                    <span class="task-type">${typeNames[currentCategory]}</span>
+                </div>
+                <div class="task-question">${currentTask.q}</div>
+                <div class="answers">
+                    ${currentTask.answers.map((ans, i) => `
+                        <button class="answer-btn" data-index="${i}">
+                            <span class="answer-letter">${letters[i]}</span>
+                            <span>${ans}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <button class="next-btn" onclick="loadTask()">Следующее задание →</button>
+            `;
+
+            taskCard.style.animation = 'none';
+            taskCard.offsetHeight;
+            taskCard.style.animation = 'slideIn 0.3s ease';
+
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('click', () => checkAnswer(parseInt(btn.dataset.index)));
+            });
+        }
+
+        function checkAnswer(index) {
+            if (answered) return;
+            answered = true;
+
+            const buttons = document.querySelectorAll('.answer-btn');
+            const nextBtn = document.querySelector('.next-btn');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === currentTask.correct) {
+                    btn.classList.add('correct');
+                } else if (i === index && index !== currentTask.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            if (index === currentTask.correct) {
+                correctCount++;
+                correctEl.textContent = correctCount;
+                showPopup('✓ Верно!');
+            } else {
+                wrongCount++;
+                wrongEl.textContent = wrongCount;
+            }
+
+            nextBtn.classList.add('visible');
+        }
+
+        function showPopup(text) {
+            const popup = document.createElement('div');
+            popup.className = 'score-popup';
+            popup.textContent = text;
+            document.body.appendChild(popup);
+            setTimeout(() => popup.remove(), 1000);
+        }
+    </script>
+</body>
+</html>
